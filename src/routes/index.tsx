@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
+
+
 
 const RESUME_URL =
   "https://drive.google.com/file/d/1MHKwwM49_XiFvmGoWTalkhruNiUE0snV/view?usp=sharing";
