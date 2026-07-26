@@ -4,8 +4,8 @@ import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1MHKwwM49_XiFvmGoWTalkhruNiUE0snV/view?usp=sharing";
+const RESUME_URL = resumeAsset.url;
+
 const PROFILE_URL =
   "https://image2url.com/r2/default/images/1770663295027-d00c485a-4a57-414a-82ad-10d320bfc24d.png";
 const EMAIL = "swarna7d9@gmail.com";
