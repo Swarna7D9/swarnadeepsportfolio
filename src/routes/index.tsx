@@ -83,7 +83,7 @@ const EDUCATION = [
     degree: "B.Tech in Computer Science & Engineering",
     org: "Presidency University",
     place: "Bengaluru, Karnataka",
-    period: "Expected 2026",
+    period: "2026",
     detail: "CGPA: 8.23 / 10",
   },
   {
