@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1MHKwwM49_XiFvmGoWTalkhruNiUE0snV/view?usp=sharing";
+
+
+const RESUME_URL = resumeAsset.url;
+
 const PROFILE_URL =
   "https://image2url.com/r2/default/images/1770663295027-d00c485a-4a57-414a-82ad-10d320bfc24d.png";
 const EMAIL = "swarna7d9@gmail.com";
@@ -80,7 +83,7 @@ const EDUCATION = [
     degree: "B.Tech in Computer Science & Engineering",
     org: "Presidency University",
     place: "Bengaluru, Karnataka",
-    period: "Expected 2026",
+    period: "2026",
     detail: "CGPA: 8.23 / 10",
   },
   {
@@ -442,10 +445,10 @@ function Portfolio() {
           </Reveal>
 
           <Reveal delay={150}>
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)]">
-                <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-6 -z-10 rounded-full bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
+              <div className="relative overflow-hidden rounded-full border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)]">
+                <div className="relative aspect-square overflow-hidden rounded-full">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/20" />
                   <img
                     src={PROFILE_URL}
@@ -454,27 +457,15 @@ function Portfolio() {
                     loading="eager"
                   />
                 </div>
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#070711]/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur-xl">
-                  Full Stack Developer · Bengaluru
-                </div>
               </div>
-              {/* floating chips */}
-              <FloatChip
-                className="left-[-1rem] top-6 sm:left-[-2rem]"
-                label="React"
-              />
-              <FloatChip
-                className="right-[-1rem] top-24 sm:right-[-2rem]"
-                label="Java"
-                delay="1s"
-              />
-              <FloatChip
-                className="left-4 bottom-[-1rem] sm:left-8"
-                label="MongoDB"
-                delay="1.6s"
-              />
+              <div className="mt-6 text-center">
+                <span className="inline-block rounded-full border border-white/10 bg-[#070711]/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur-xl">
+                  Full Stack Developer · Bengaluru
+                </span>
+              </div>
             </div>
           </Reveal>
+
         </section>
 
         {/* ABOUT */}
