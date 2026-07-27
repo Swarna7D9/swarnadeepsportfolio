@@ -426,8 +426,8 @@ function Portfolio() {
 
               <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
                 {[
-                  { k: "6mo", v: "Internship" },
-                  { k: "3+", v: "Major Projects" },
+                  { k: "6 months", v: "Internship" },
+                  { k: "3", v: "Major Projects" },
                   { k: "5", v: "Certifications" },
                 ].map((s) => (
                   <div
@@ -446,9 +446,9 @@ function Portfolio() {
 
           <Reveal delay={150}>
             <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-6 -z-10 rounded-full bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
-              <div className="relative overflow-hidden rounded-full border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)]">
-                <div className="relative aspect-square overflow-hidden rounded-full">
+              <div className="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)]">
+                <div className="relative aspect-square overflow-hidden rounded-2xl">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/20" />
                   <img
                     src={PROFILE_URL}
@@ -458,18 +458,13 @@ function Portfolio() {
                   />
                 </div>
               </div>
-              <div className="mt-6 text-center">
-                <span className="inline-block rounded-full border border-white/10 bg-[#070711]/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur-xl">
-                  Full Stack Developer · Bengaluru
-                </span>
-              </div>
             </div>
           </Reveal>
 
         </section>
 
         {/* ABOUT */}
-        <Section id="about" eyebrow="About" title="Ideas into shipped software">
+        <Section id="about" eyebrow="About" title="Building solutions that matter">
           <div className="grid gap-8 md:grid-cols-3">
             <Reveal className="md:col-span-2">
               <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 leading-relaxed text-slate-300 backdrop-blur-xl">
