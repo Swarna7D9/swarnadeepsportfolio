@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
+import profileAsset from "@/assets/profile.png.asset.json";
 
 
 
 const RESUME_URL = resumeAsset.url;
 
-const PROFILE_URL =
-  "https://image2url.com/r2/default/images/1770663295027-d00c485a-4a57-414a-82ad-10d320bfc24d.png";
+const PROFILE_URL = profileAsset.url;
 const EMAIL = "swarna7d9@gmail.com";
 const LOCATION = "Bengaluru, Karnataka, India";
 
@@ -469,22 +469,26 @@ function Portfolio() {
             <Reveal className="md:col-span-2">
               <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 leading-relaxed text-slate-300 backdrop-blur-xl">
                 <p>
-                  A final-year Computer Science &amp; Engineering student at Presidency
-                  University, Bangalore, with a passion for software development, data
-                  analytics, AI/ML, and autonomous systems. I enjoy transforming ideas
-                  into real-world solutions through clean code, data-driven thinking, and
-                  hands-on experimentation.
+                  Computer Science Engineer with a strong foundation in software
+                  development, full-stack engineering, artificial intelligence, and
+                  data-driven problem solving. Proficient in Java, Python, C++,
+                  JavaScript, Node.js, MongoDB, HTML, CSS, and Database Management
+                  Systems. Hands-on experience in frontend development, backend
+                  engineering, RESTful API development, database integration, and software
+                  design through academic training and project-based implementation.
                 </p>
                 <p className="mt-4">
-                  Well-versed in Python, Java, HTML, and CSS with practical experience in
-                  DBMS and MongoDB. Strong foundation in problem solving, adaptability,
-                  and teamwork. Explored Generative AI, LLMs, and prompt engineering
-                  during my 7th semester.
+                  Exposure to Generative AI, Large Language Models (LLMs), prompt
+                  engineering, and AI-powered application development through coursework
+                  and independent learning. Strong understanding of data structures,
+                  algorithms, object-oriented programming, software architecture, and
+                  system design principles. Recognized for analytical thinking,
+                  adaptability, collaborative problem solving, and a continuous commitment
+                  to learning emerging technologies.
                 </p>
                 <p className="mt-4">
-                  Published an IEEE-format peer-reviewed research paper detailing the
-                  Virtual Zoo platform&apos;s design framework, technical stack, and
-                  educational impact.
+                  Seeking opportunities to contribute technical expertise and build
+                  scalable, innovative software solutions within dynamic engineering teams.
                 </p>
               </div>
             </Reveal>
