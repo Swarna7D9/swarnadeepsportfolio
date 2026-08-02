@@ -3,8 +3,6 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import profileAsset from "@/assets/profile.png.asset.json";
 
-
-
 const RESUME_URL = resumeAsset.url;
 
 const PROFILE_URL = profileAsset.url;
@@ -26,6 +24,8 @@ const NAV = [
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
+
+const SECTION_IDS = NAV.map((n) => n.href.slice(1));
 
 const TYPING_ROLES = ["Developer", "Designer", "Coder"];
 
@@ -169,10 +169,12 @@ function Reveal({
   children,
   delay = 0,
   className = "",
+  from = "up",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  from?: "up" | "left" | "right" | "scale";
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -186,19 +188,196 @@ function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  const hidden =
+    from === "left"
+      ? "opacity-0 -translate-x-8"
+      : from === "right"
+        ? "opacity-0 translate-x-8"
+        : from === "scale"
+          ? "opacity-0 scale-95"
+          : "opacity-0 translate-y-8";
+
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      style={{
+        transitionDelay: `${delay}ms`,
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        willChange: "transform, opacity, filter",
+      }}
+      className={`transition-all duration-[900ms] ${
+        visible
+          ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
+          : `${hidden} blur-[6px]`
       } ${className}`}
     >
+      {children}
+    </div>
+  );
+}
+
+/* ---------------- Scroll progress bar ---------------- */
+function ScrollProgress() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      setP(h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent">
+      <div
+        className="h-full origin-left bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-cyan-300 shadow-[0_0_14px_rgba(217,70,239,0.7)]"
+        style={{ transform: `scaleX(${p})`, transition: "transform 120ms linear" }}
+      />
+    </div>
+  );
+}
+
+/* ---------------- Cursor spotlight ---------------- */
+function CursorGlow() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (window.matchMedia("(hover: none)").matches) return;
+    let raf = 0;
+    let tx = window.innerWidth / 2;
+    let ty = window.innerHeight / 2;
+    let x = tx;
+    let y = ty;
+    const loop = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      if (ref.current) {
+        ref.current.style.transform = `translate3d(${x - 250}px, ${y - 250}px, 0)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const onMove = (e: MouseEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none fixed left-0 top-0 -z-10 hidden h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.16),transparent_65%)] blur-2xl md:block"
+    />
+  );
+}
+
+/* ---------------- Scroll spy ---------------- */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0] ?? "");
+  useEffect(() => {
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (vis) setActive(vis.target.id);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [ids]);
+  return active;
+}
+
+/* ---------------- Tilt on hover ---------------- */
+function Tilt({
+  children,
+  className = "",
+  max = 8,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  max?: number;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const onMove = (e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${-py * max}deg) rotateY(${px * max}deg) scale(1.02)`;
+  };
+  const reset = () => {
+    if (ref.current) {
+      ref.current.style.transform =
+        "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+    }
+  };
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={reset}
+      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ---------------- Card with cursor-follow glow ---------------- */
+function GlowCard({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const onMove = (e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+  return (
+    <div ref={ref} onMouseMove={onMove} className={`group/glow relative ${className}`}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/glow:opacity-100"
+        style={{
+          background:
+            "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(217,70,239,0.16), transparent 70%)",
+        }}
+      />
       {children}
     </div>
   );
@@ -217,12 +396,7 @@ function Portfolio() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "smooth";
-    return () => {
-      document.documentElement.style.scrollBehavior = "";
-    };
-  }, []);
+  const activeSection = useActiveSection(SECTION_IDS);
 
   const filters = ["All", "Web App", "AI / ML", "Systems"] as const;
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
@@ -243,25 +417,44 @@ function Portfolio() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#070711] text-slate-100 antialiased">
+      <ScrollProgress />
+      <CursorGlow />
+
       {/* Global ambient background */}
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(236,72,153,0.12),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.12),transparent_50%)]" />
+
+        {/* Drifting aurora orbs */}
+        <div className="anim-orb absolute -left-32 top-[8%] h-[420px] w-[420px] rounded-full bg-indigo-500/20 blur-[110px]" />
+        <div
+          className="anim-orb absolute -right-24 top-[35%] h-[380px] w-[380px] rounded-full bg-fuchsia-500/18 blur-[110px]"
+          style={{ animationDelay: "-7s", animationDuration: "26s" }}
+        />
+        <div
+          className="anim-orb absolute bottom-[6%] left-[30%] h-[440px] w-[440px] rounded-full bg-cyan-400/14 blur-[120px]"
+          style={{ animationDelay: "-14s", animationDuration: "30s" }}
+        />
+
         <div
           className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
+            maskImage:
+              "radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%)",
           }}
         />
       </div>
 
       {/* Navbar */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "border-b border-white/10 bg-[#070711]/70 backdrop-blur-xl"
-            : "bg-transparent"
+            ? "border-b border-white/10 bg-[#070711]/70 py-0 shadow-[0_10px_40px_-20px_rgba(139,92,246,0.7)] backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
@@ -269,25 +462,35 @@ function Portfolio() {
             href="#top"
             className="group flex items-center gap-2 text-sm font-semibold tracking-wide"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-cyan-400 text-[13px] font-black text-white shadow-[0_0_25px_rgba(129,140,248,0.55)] transition-transform group-hover:scale-105">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-cyan-400 text-[13px] font-black text-white shadow-[0_0_25px_rgba(129,140,248,0.55)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_35px_rgba(129,140,248,0.85)]">
               SD
             </span>
-            <span className="hidden bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent sm:inline">
+            <span className="text-gradient-anim hidden bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent sm:inline">
               Swarnadeep Dutta
             </span>
           </a>
 
           <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 backdrop-blur-xl md:flex">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a
-                  href={n.href}
-                  className="rounded-full px-3 py-1.5 text-sm text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
+            {NAV.map((n) => {
+              const isActive = activeSection === n.href.slice(1);
+              return (
+                <li key={n.href}>
+                  <a
+                    href={n.href}
+                    className={`relative block rounded-full px-3 py-1.5 text-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-300 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 ring-1 ring-inset ring-white/20 transition-all duration-500" />
+                    )}
+                    {n.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-2">
@@ -295,10 +498,10 @@ function Portfolio() {
               href={RESUME_URL}
               target="_blank"
               rel="noreferrer"
-              className="group relative hidden overflow-hidden rounded-full px-4 py-2 text-sm font-semibold text-white sm:inline-flex"
+              className="shine group relative hidden overflow-hidden rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 sm:inline-flex"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400 opacity-90 transition-opacity group-hover:opacity-100" />
-              <span className="absolute inset-0 rounded-full shadow-[0_0_30px_rgba(168,85,247,0.55)] transition-shadow group-hover:shadow-[0_0_45px_rgba(168,85,247,0.85)]" />
+              <span className="text-gradient-anim absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400 opacity-90 transition-opacity group-hover:opacity-100" />
+              <span className="absolute inset-0 rounded-full shadow-[0_0_30px_rgba(168,85,247,0.55)] transition-shadow duration-500 group-hover:shadow-[0_0_50px_rgba(168,85,247,0.9)]" />
               <span className="relative flex items-center gap-1.5">
                 <DownloadIcon /> Download Resume
               </span>
@@ -306,21 +509,21 @@ function Portfolio() {
             <button
               aria-label="Toggle menu"
               onClick={() => setMenuOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition-colors duration-300 hover:bg-white/10 md:hidden"
             >
               <div className="flex flex-col gap-1.5">
                 <span
-                  className={`h-0.5 w-5 bg-white transition-transform ${
+                  className={`h-0.5 w-5 bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen ? "translate-y-2 rotate-45" : ""
                   }`}
                 />
                 <span
-                  className={`h-0.5 w-5 bg-white transition-opacity ${
-                    menuOpen ? "opacity-0" : ""
+                  className={`h-0.5 w-5 bg-white transition-all duration-300 ${
+                    menuOpen ? "scale-x-0 opacity-0" : ""
                   }`}
                 />
                 <span
-                  className={`h-0.5 w-5 bg-white transition-transform ${
+                  className={`h-0.5 w-5 bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen ? "-translate-y-2 -rotate-45" : ""
                   }`}
                 />
@@ -332,8 +535,8 @@ function Portfolio() {
         {/* Mobile menu */}
         <div
           className={`md:hidden ${
-            menuOpen ? "max-h-96" : "max-h-0"
-          } overflow-hidden border-t border-white/5 bg-[#070711]/90 backdrop-blur-xl transition-[max-height] duration-300`}
+            menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          } overflow-hidden border-t border-white/5 bg-[#070711]/90 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         >
           <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-3">
             {NAV.map((n) => (
@@ -376,14 +579,14 @@ function Portfolio() {
 
               <h1 className="mt-5 text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
                 Hi, I&apos;m{" "}
-                <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+                <span className="text-gradient-anim bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
                   Swarnadeep
                 </span>
               </h1>
 
               <p className="mt-4 text-2xl font-semibold text-slate-200 sm:text-3xl">
                 I&apos;m a{" "}
-                <span className="bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+                <span className="text-gradient-anim bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
                   {typed}
                 </span>
                 <span className="ml-1 inline-block h-7 w-[3px] translate-y-1 animate-pulse bg-fuchsia-400 align-middle sm:h-8" />
@@ -399,15 +602,15 @@ function Portfolio() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="group relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold text-white"
+                  className="shine group relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.03]"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400" />
-                  <span className="absolute inset-0 rounded-full shadow-[0_0_40px_rgba(168,85,247,0.55)] transition-shadow group-hover:shadow-[0_0_60px_rgba(168,85,247,0.85)]" />
+                  <span className="text-gradient-anim absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400" />
+                  <span className="absolute inset-0 rounded-full shadow-[0_0_40px_rgba(168,85,247,0.55)] transition-shadow duration-500 group-hover:shadow-[0_0_70px_rgba(168,85,247,0.9)]" />
                   <span className="relative">View Projects</span>
                 </a>
                 <a
                   href="#contact"
-                  className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-colors hover:bg-white/10"
+                  className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fuchsia-400/50 hover:bg-white/10"
                 >
                   Contact Me
                 </a>
@@ -429,45 +632,50 @@ function Portfolio() {
                   { k: "6 months", v: "Internship" },
                   { k: "3", v: "Major Projects" },
                   { k: "5", v: "Certifications" },
-                ].map((s) => (
-                  <div
+                ].map((s, i) => (
+                  <GlowCard
                     key={s.v}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl"
+                    className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-fuchsia-400/30"
                   >
-                    <dt className="bg-gradient-to-r from-indigo-300 to-fuchsia-300 bg-clip-text text-2xl font-black text-transparent">
-                      {s.k}
-                    </dt>
-                    <dd className="mt-1 text-xs text-slate-400">{s.v}</dd>
-                  </div>
+                    <div
+                      className="anim-pop-in"
+                      style={{ animationDelay: `${300 + i * 120}ms` }}
+                    >
+                      <dt className="text-gradient-anim bg-gradient-to-r from-indigo-300 to-fuchsia-300 bg-clip-text text-2xl font-black text-transparent">
+                        {s.k}
+                      </dt>
+                      <dd className="mt-1 text-xs text-slate-400">{s.v}</dd>
+                    </div>
+                  </GlowCard>
                 ))}
               </dl>
             </div>
           </Reveal>
 
-          <Reveal delay={150}>
-            <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)]">
+          <Reveal delay={150} from="scale">
+            <Tilt className="relative mx-auto w-full max-w-sm" max={10}>
+              <div className="anim-float absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-cyan-400/30 blur-2xl" />
+              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 shadow-[0_20px_80px_-20px_rgba(139,92,246,0.55)] backdrop-blur-xl transition-shadow duration-700 hover:shadow-[0_30px_100px_-20px_rgba(139,92,246,0.85)]">
                 <div className="relative aspect-square overflow-hidden rounded-2xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/20" />
+                  <div className="absolute inset-0 z-10 bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/20 transition-opacity duration-700 group-hover:opacity-40" />
+                  <div className="absolute inset-0 z-10 translate-y-full bg-gradient-to-t from-fuchsia-500/25 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
                   <img
                     src={PROFILE_URL}
                     alt="Portrait of Swarnadeep Dutta"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     loading="eager"
                   />
                 </div>
               </div>
-            </div>
+            </Tilt>
           </Reveal>
-
         </section>
 
         {/* ABOUT */}
         <Section id="about" eyebrow="About" title="Building solutions that matter">
           <div className="grid gap-8 md:grid-cols-3">
-            <Reveal className="md:col-span-2">
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 leading-relaxed text-slate-300 backdrop-blur-xl">
+            <Reveal className="md:col-span-2" from="left">
+              <GlowCard className="h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 leading-relaxed text-slate-300 backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-fuchsia-400/25">
                 <p>
                   Computer Science Engineer with a strong foundation in software
                   development, full-stack engineering, artificial intelligence, and
@@ -490,9 +698,9 @@ function Portfolio() {
                   Seeking opportunities to contribute technical expertise and build
                   scalable, innovative software solutions within dynamic engineering teams.
                 </p>
-              </div>
+              </GlowCard>
             </Reveal>
-            <Reveal delay={120}>
+            <Reveal delay={120} from="right">
               <ul className="grid gap-3">
                 {[
                   { k: "Location", v: LOCATION },
@@ -502,8 +710,9 @@ function Portfolio() {
                 ].map((r) => (
                   <li
                     key={r.k}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-fuchsia-400/40 hover:bg-white/[0.06]"
                   >
+                    <span className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 bg-gradient-to-b from-indigo-400 via-fuchsia-400 to-cyan-300 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
                     <div className="text-xs uppercase tracking-widest text-slate-500">
                       {r.k}
                     </div>
@@ -519,23 +728,27 @@ function Portfolio() {
         <Section id="skills" eyebrow="Skills" title="Tools I build with">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SKILLS.map((s, i) => (
-              <Reveal key={s.group} delay={i * 80}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-white/20">
-                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-indigo-500/30 via-fuchsia-500/20 to-cyan-400/20 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
-                  <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-400">
-                    {s.group}
-                  </h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {s.items.map((it) => (
+              <Reveal key={s.group} delay={i * 90} from="scale">
+                <GlowCard className="group h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_25px_60px_-30px_rgba(168,85,247,0.9)]">
+                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-indigo-500/30 via-fuchsia-500/20 to-cyan-400/20 opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100" />
+                  <div className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400 shadow-[0_0_12px_rgba(217,70,239,0.8)] transition-transform duration-500 group-hover:scale-150" />
+                    <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-400 transition-colors duration-500 group-hover:text-slate-200">
+                      {s.group}
+                    </h3>
+                  </div>
+                  <div className="relative mt-4 flex flex-wrap gap-2">
+                    {s.items.map((it, j) => (
                       <span
                         key={it}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200 transition-colors hover:border-fuchsia-400/40 hover:text-white"
+                        style={{ transitionDelay: `${j * 40}ms` }}
+                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:border-fuchsia-400/50 hover:bg-white/10 hover:text-white hover:shadow-[0_0_20px_rgba(217,70,239,0.35)]"
                       >
                         {it}
                       </span>
                     ))}
                   </div>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
@@ -548,52 +761,63 @@ function Portfolio() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full border px-4 py-1.5 text-sm transition-all ${
+                className={`relative overflow-hidden rounded-full border px-4 py-1.5 text-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   filter === f
-                    ? "border-transparent bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400 text-white shadow-[0_0_25px_rgba(168,85,247,0.5)]"
-                    : "border-white/10 bg-white/5 text-slate-300 hover:border-white/20 hover:text-white"
+                    ? "shine border-transparent text-white shadow-[0_0_30px_rgba(168,85,247,0.55)]"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
                 }`}
               >
-                {f}
+                <span
+                  className={`text-gradient-anim absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400 transition-opacity duration-500 ${
+                    filter === f ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <span className="relative">{f}</span>
               </button>
             ))}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div key={filter} className="grid gap-6 md:grid-cols-2">
             {visibleProjects.map((p, i) => (
-              <Reveal key={p.title} delay={i * 80}>
-                <article className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-white/20">
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-400/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                  <div className="flex items-start justify-between gap-4">
+              <div
+                key={p.title}
+                className="anim-pop-in"
+                style={{ animationDelay: `${i * 110}ms` }}
+              >
+                <GlowCard className="group h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_30px_70px_-35px_rgba(168,85,247,0.95)]">
+                  <div className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-fuchsia-400/80 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+                  <div className="relative flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span className="rounded-full bg-white/5 px-2 py-0.5">
+                        <span className="rounded-full bg-white/5 px-2 py-0.5 transition-colors duration-500 group-hover:bg-fuchsia-400/15 group-hover:text-fuchsia-200">
                           {p.category}
                         </span>
                         <span>·</span>
                         <span>{p.date}</span>
                       </div>
-                      <h3 className="mt-2 text-xl font-bold text-white">{p.title}</h3>
+                      <h3 className="mt-2 text-xl font-bold text-white transition-colors duration-500 group-hover:text-fuchsia-100">
+                        {p.title}
+                      </h3>
                     </div>
-                    <span className="shrink-0 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+                    <span className="shrink-0 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 transition-shadow duration-500 group-hover:shadow-[0_0_18px_rgba(52,211,153,0.4)]">
                       {p.status}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  <p className="relative mt-4 text-sm leading-relaxed text-slate-300">
                     {p.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
+                  <div className="relative mt-5 flex flex-wrap gap-1.5">
                     {p.stack.map((s) => (
                       <span
                         key={s}
-                        className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-slate-300"
+                        className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-slate-300 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-cyan-300/50 hover:text-white"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
-                </article>
-              </Reveal>
+                </GlowCard>
+              </div>
             ))}
           </div>
         </Section>
@@ -604,14 +828,14 @@ function Portfolio() {
             <div className="absolute left-3 top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-fuchsia-400/60 via-indigo-400/40 to-transparent md:left-1/2" />
             <div className="space-y-8">
               {EDUCATION.map((e, i) => (
-                <Reveal key={e.degree} delay={i * 90}>
+                <Reveal key={e.degree} delay={i * 120} from={i % 2 ? "right" : "left"}>
                   <div
-                    className={`relative md:grid md:grid-cols-2 md:gap-10 ${
+                    className={`group relative md:grid md:grid-cols-2 md:gap-10 ${
                       i % 2 ? "md:[&>*:first-child]:col-start-2" : ""
                     }`}
                   >
                     <div className="pl-10 md:pl-0 md:pr-10 md:text-right">
-                      <div className="inline-block rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+                      <div className="inline-block rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:border-fuchsia-400/35 group-hover:shadow-[0_25px_60px_-35px_rgba(217,70,239,0.9)]">
                         <div className="text-xs uppercase tracking-widest text-fuchsia-300">
                           {e.period}
                         </div>
@@ -623,8 +847,9 @@ function Portfolio() {
                         <p className="mt-2 text-sm text-slate-300">{e.detail}</p>
                       </div>
                     </div>
-                    <span className="absolute left-0 top-4 grid h-6 w-6 place-items-center rounded-full border border-white/15 bg-[#070711] shadow-[0_0_20px_rgba(168,85,247,0.6)] md:left-1/2 md:-translate-x-1/2">
-                      <span className="h-2 w-2 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400" />
+                    <span className="absolute left-0 top-4 grid h-6 w-6 place-items-center rounded-full border border-white/15 bg-[#070711] shadow-[0_0_20px_rgba(168,85,247,0.6)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-125 group-hover:shadow-[0_0_32px_rgba(168,85,247,0.95)] md:left-1/2 md:-translate-x-1/2">
+                      <span className="absolute h-6 w-6 animate-ping rounded-full bg-fuchsia-400/20" />
+                      <span className="relative h-2 w-2 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400" />
                     </span>
                   </div>
                 </Reveal>
@@ -641,16 +866,16 @@ function Portfolio() {
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CERTIFICATIONS.map((c, i) => (
-              <Reveal key={c.name} delay={i * 70}>
-                <div className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-white/20">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-cyan-400 text-white shadow-[0_0_25px_rgba(168,85,247,0.45)]">
+              <Reveal key={c.name} delay={i * 80} from="scale">
+                <GlowCard className="group flex h-full items-start gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-fuchsia-400/35 hover:shadow-[0_25px_55px_-35px_rgba(217,70,239,0.9)]">
+                  <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-cyan-400 text-white shadow-[0_0_25px_rgba(168,85,247,0.45)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6 group-hover:scale-110">
                     <BadgeIcon />
                   </div>
-                  <div className="min-w-0">
+                  <div className="relative min-w-0">
                     <h3 className="text-sm font-semibold text-white">{c.name}</h3>
                     <p className="mt-0.5 text-xs text-slate-400">{c.issuer}</p>
                   </div>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
@@ -658,14 +883,17 @@ function Portfolio() {
 
         {/* CTA */}
         <section className="my-24">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 p-10 text-center backdrop-blur-xl sm:p-16">
-              <div className="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-500/20 via-fuchsia-500/15 to-cyan-400/20" />
-              <div className="absolute -left-24 -top-24 -z-10 h-64 w-64 rounded-full bg-fuchsia-500/30 blur-3xl" />
-              <div className="absolute -right-24 -bottom-24 -z-10 h-64 w-64 rounded-full bg-cyan-400/30 blur-3xl" />
+          <Reveal from="scale">
+            <div className="group relative overflow-hidden rounded-[2rem] border border-white/10 p-10 text-center backdrop-blur-xl transition-shadow duration-700 hover:shadow-[0_40px_120px_-50px_rgba(168,85,247,0.9)] sm:p-16">
+              <div className="text-gradient-anim absolute inset-0 -z-10 bg-gradient-to-br from-indigo-500/20 via-fuchsia-500/15 to-cyan-400/20" />
+              <div className="anim-orb absolute -left-24 -top-24 -z-10 h-64 w-64 rounded-full bg-fuchsia-500/30 blur-3xl" />
+              <div
+                className="anim-orb absolute -bottom-24 -right-24 -z-10 h-64 w-64 rounded-full bg-cyan-400/30 blur-3xl"
+                style={{ animationDelay: "-9s" }}
+              />
               <h2 className="mx-auto max-w-2xl text-3xl font-black tracking-tight sm:text-5xl">
                 Open to work in{" "}
-                <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+                <span className="text-gradient-anim bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
                   technical domains
                 </span>
               </h2>
@@ -676,7 +904,7 @@ function Portfolio() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href="#contact"
-                  className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#070711] transition-transform hover:scale-[1.03]"
+                  className="shine relative overflow-hidden rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#070711] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.04] hover:shadow-[0_18px_40px_-18px_rgba(255,255,255,0.7)]"
                 >
                   Let&apos;s Talk
                 </a>
@@ -684,7 +912,7 @@ function Portfolio() {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fuchsia-400/50 hover:bg-white/10"
                 >
                   <DownloadIcon /> Download Resume
                 </a>
@@ -696,7 +924,7 @@ function Portfolio() {
         {/* CONTACT */}
         <Section id="contact" eyebrow="Contact" title="Get in touch">
           <div className="grid gap-8 md:grid-cols-2">
-            <Reveal>
+            <Reveal from="left">
               <div className="space-y-4">
                 <p className="text-slate-300">
                   Have a project, role, or idea in mind? Drop a message and I&apos;ll get
@@ -708,11 +936,7 @@ function Portfolio() {
                   value={EMAIL}
                   href={`mailto:${EMAIL}`}
                 />
-                <ContactRow
-                  icon={<PinIcon />}
-                  label="Location"
-                  value={LOCATION}
-                />
+                <ContactRow icon={<PinIcon />} label="Location" value={LOCATION} />
                 <ContactRow
                   icon={<LinkedinIcon />}
                   label="LinkedIn"
@@ -728,10 +952,10 @@ function Portfolio() {
               </div>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal delay={120} from="right">
               <form
                 onSubmit={onSubmit}
-                className="space-y-4 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl"
+                className="space-y-4 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-fuchsia-400/30 focus-within:shadow-[0_30px_80px_-45px_rgba(217,70,239,0.9)]"
               >
                 <Field
                   label="Name"
@@ -755,11 +979,14 @@ function Portfolio() {
                 />
                 <button
                   type="submit"
-                  className="group relative w-full overflow-hidden rounded-xl py-3 text-sm font-semibold text-white"
+                  className="shine group relative w-full overflow-hidden rounded-xl py-3 text-sm font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98]"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400" />
-                  <span className="absolute inset-0 rounded-xl shadow-[0_0_35px_rgba(168,85,247,0.55)] transition-shadow group-hover:shadow-[0_0_55px_rgba(168,85,247,0.85)]" />
-                  <span className="relative">
+                  <span className="text-gradient-anim absolute inset-0 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400" />
+                  <span className="absolute inset-0 rounded-xl shadow-[0_0_35px_rgba(168,85,247,0.55)] transition-shadow duration-500 group-hover:shadow-[0_0_60px_rgba(168,85,247,0.9)]" />
+                  <span
+                    key={sent ? "sent" : "idle"}
+                    className="anim-pop-in relative inline-block"
+                  >
                     {sent ? "Message Sent ✓" : "Send Message"}
                   </span>
                 </button>
@@ -795,6 +1022,27 @@ function Portfolio() {
           </div>
         </div>
       </footer>
+
+      {/* Back to top */}
+      <a
+        href="#top"
+        aria-label="Back to top"
+        className={`fixed bottom-6 right-6 z-50 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-fuchsia-400/60 hover:shadow-[0_0_30px_rgba(217,70,239,0.55)] ${
+          scrolled
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
+        <svg
+          {...iconProps}
+          width={18}
+          height={18}
+          className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <line x1="12" y1="19" x2="12" y2="5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
+      </a>
     </div>
   );
 }
@@ -815,18 +1063,19 @@ function Section({
   return (
     <section id={id} className="scroll-mt-24 py-20">
       <Reveal>
-        <div className="mb-10 flex items-end justify-between gap-6">
+        <div className="group/head mb-10 flex items-end justify-between gap-6">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-fuchsia-300/80">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-fuchsia-300/80">
+              <span className="h-px w-6 bg-gradient-to-r from-transparent to-fuchsia-400/70" />
               {eyebrow}
             </div>
             <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-              <span className="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+              <span className="text-gradient-anim bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
                 {title}
               </span>
             </h2>
           </div>
-          <div className="hidden h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-transparent sm:block" />
+          <div className="hidden h-px flex-1 origin-right scale-x-100 bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:block" />
         </div>
       </Reveal>
       {children}
@@ -927,28 +1176,6 @@ function SocialIcon({
     >
       {children}
     </a>
-  );
-}
-
-function FloatChip({
-  className,
-  label,
-  delay = "0s",
-}: {
-  className?: string;
-  label: string;
-  delay?: string;
-}) {
-  return (
-    <div
-      className={`absolute rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-2 text-xs font-semibold text-white backdrop-blur-xl shadow-[0_10px_40px_-10px_rgba(139,92,246,0.6)] ${className}`}
-      style={{
-        animation: `float 4.5s ease-in-out ${delay} infinite`,
-      }}
-    >
-      <style>{`@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}`}</style>
-      {label}
-    </div>
   );
 }
 
