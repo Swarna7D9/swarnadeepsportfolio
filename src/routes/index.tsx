@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import profileAsset from "@/assets/profile.png.asset.json";
 import certificateAsset from "@/assets/AI_Governance_-_UNESCO.pdf.asset.json";
+import openaiAsset from "@/assets/OpenAI.pdf.asset.json";
+import ibmAsset from "@/assets/AI_Fundamentals_IBM.pdf.asset.json";
+import awsAsset from "@/assets/AWS.pdf.asset.json";
+import infosysAsset from "@/assets/Infosys_Springbiard_certificate.pdf.asset.json";
+import aimlAsset from "@/assets/AIML_certificate.pdf.asset.json";
 
 const RESUME_URL = resumeAsset.url;
 
@@ -112,11 +117,42 @@ type Certification = {
 };
 
 const CERTIFICATIONS: Certification[] = [
-  { name: "Agents and Workflows", issuer: "OpenAI" },
-  { name: "Artificial Intelligence Fundamentals", issuer: "IBM" },
-  { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services" },
-  { name: "Data Visualisation Techniques", issuer: "Infosys SpringBoard" },
-  { name: "AI & ML Using Python", issuer: "Simplilearn" },
+  {
+    name: "Agents and Workflows",
+    issuer: "OpenAI Academy",
+    date: "Issued Jul 14, 2026 · ID q7ovds2w8I",
+    certificateUrl: openaiAsset.url,
+    verifyUrl: openaiAsset.url,
+  },
+  {
+    name: "Artificial Intelligence Fundamentals",
+    issuer: "IBM SkillsBuild",
+    date: "Issued Jul 08, 2026",
+    certificateUrl: ibmAsset.url,
+    verifyUrl:
+      "https://www.credly.com/badges/e357dbbc-6390-4e15-b317-720a1ebe9fc9",
+  },
+  {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "Amazon Web Services",
+    date: "Completed Jul 07, 2026",
+    certificateUrl: awsAsset.url,
+    verifyUrl: awsAsset.url,
+  },
+  {
+    name: "Data Visualization Techniques",
+    issuer: "Infosys Springboard",
+    date: "Issued Apr 24, 2025",
+    certificateUrl: infosysAsset.url,
+    verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    name: "Machine Learning",
+    issuer: "Simplilearn",
+    date: "Issued Oct 20, 2024 · Cert code 7475497",
+    certificateUrl: aimlAsset.url,
+    verifyUrl: aimlAsset.url,
+  },
   {
     name: "Global MOOC on the Ethics of AI",
     issuer: "UNESCO · LG AI Research · Coursera",
@@ -647,7 +683,7 @@ function Portfolio() {
                 {[
                   { k: "6 months", v: "Internship" },
                   { k: "3", v: "Major Projects" },
-                  { k: "5", v: "Certifications" },
+                  { k: "6", v: "Certifications" },
                 ].map((s, i) => (
                   <GlowCard
                     key={s.v}
