@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import profileAsset from "@/assets/profile.png.asset.json";
+import certificateAsset from "@/assets/AI_Governance_-_UNESCO.pdf.asset.json";
 
 const RESUME_URL = resumeAsset.url;
 
@@ -102,12 +103,27 @@ const EDUCATION = [
   },
 ];
 
-const CERTIFICATIONS = [
+type Certification = {
+  name: string;
+  issuer: string;
+  date?: string;
+  certificateUrl?: string;
+  verifyUrl?: string;
+};
+
+const CERTIFICATIONS: Certification[] = [
   { name: "Agents and Workflows", issuer: "OpenAI" },
   { name: "Artificial Intelligence Fundamentals", issuer: "IBM" },
   { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services" },
   { name: "Data Visualisation Techniques", issuer: "Infosys SpringBoard" },
   { name: "AI & ML Using Python", issuer: "Simplilearn" },
+  {
+    name: "Global MOOC on the Ethics of AI",
+    issuer: "UNESCO · LG AI Research · Coursera",
+    date: "Completed Aug 10, 2026",
+    certificateUrl: certificateAsset.url,
+    verifyUrl: "https://coursera.org/verify/AMYW299JB2IR",
+  },
 ];
 
 export const Route = createFileRoute("/")({
@@ -872,8 +888,30 @@ function Portfolio() {
                     <BadgeIcon />
                   </div>
                   <div className="relative min-w-0">
-                    <h3 className="text-sm font-semibold text-white">{c.name}</h3>
+                    {c.certificateUrl ? (
+                      <a
+                        href={c.certificateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-semibold text-white transition-colors hover:text-fuchsia-200"
+                      >
+                        {c.name}
+                      </a>
+                    ) : (
+                      <h3 className="text-sm font-semibold text-white">{c.name}</h3>
+                    )}
                     <p className="mt-0.5 text-xs text-slate-400">{c.issuer}</p>
+                    {c.date && <p className="mt-1 text-[11px] text-slate-500">{c.date}</p>}
+                    {c.verifyUrl && (
+                      <a
+                        href={c.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-cyan-300 transition-colors hover:text-white"
+                      >
+                        Verify credential <span aria-hidden>↗</span>
+                      </a>
+                    )}
                   </div>
                 </GlowCard>
               </Reveal>
