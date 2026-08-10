@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import profileAsset from "@/assets/profile.png.asset.json";
 import certificateAsset from "@/assets/AI_Governance_-_UNESCO.pdf.asset.json";
+import openaiAsset from "@/assets/OpenAI.pdf.asset.json";
+import ibmAsset from "@/assets/AI_Fundamentals_IBM.pdf.asset.json";
+import awsAsset from "@/assets/AWS.pdf.asset.json";
+import infosysAsset from "@/assets/Infosys_Springbiard_certificate.pdf.asset.json";
+import aimlAsset from "@/assets/AIML_certificate.pdf.asset.json";
 
 const RESUME_URL = resumeAsset.url;
 
