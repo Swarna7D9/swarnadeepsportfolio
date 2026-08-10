@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import profileAsset from "@/assets/profile.png.asset.json";
+import certificateAsset from "@/assets/AI_Governance_-_UNESCO.pdf.asset.json";
 
 const RESUME_URL = resumeAsset.url;
 
