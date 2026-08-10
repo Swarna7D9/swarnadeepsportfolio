@@ -112,11 +112,42 @@ type Certification = {
 };
 
 const CERTIFICATIONS: Certification[] = [
-  { name: "Agents and Workflows", issuer: "OpenAI" },
-  { name: "Artificial Intelligence Fundamentals", issuer: "IBM" },
-  { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services" },
-  { name: "Data Visualisation Techniques", issuer: "Infosys SpringBoard" },
-  { name: "AI & ML Using Python", issuer: "Simplilearn" },
+  {
+    name: "Agents and Workflows",
+    issuer: "OpenAI Academy",
+    date: "Issued Jul 14, 2026 · ID q7ovds2w8I",
+    certificateUrl: openaiAsset.url,
+    verifyUrl: openaiAsset.url,
+  },
+  {
+    name: "Artificial Intelligence Fundamentals",
+    issuer: "IBM SkillsBuild",
+    date: "Issued Jul 08, 2026",
+    certificateUrl: ibmAsset.url,
+    verifyUrl:
+      "https://www.credly.com/badges/e357dbbc-6390-4e15-b317-720a1ebe9fc9",
+  },
+  {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "Amazon Web Services",
+    date: "Completed Jul 07, 2026",
+    certificateUrl: awsAsset.url,
+    verifyUrl: awsAsset.url,
+  },
+  {
+    name: "Data Visualization Techniques",
+    issuer: "Infosys Springboard",
+    date: "Issued Apr 24, 2025",
+    certificateUrl: infosysAsset.url,
+    verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    name: "Machine Learning",
+    issuer: "Simplilearn",
+    date: "Issued Oct 20, 2024 · Cert code 7475497",
+    certificateUrl: aimlAsset.url,
+    verifyUrl: aimlAsset.url,
+  },
   {
     name: "Global MOOC on the Ethics of AI",
     issuer: "UNESCO · LG AI Research · Coursera",
