@@ -109,6 +109,13 @@ const CERTIFICATIONS = [
   { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services" },
   { name: "Data Visualisation Techniques", issuer: "Infosys SpringBoard" },
   { name: "AI & ML Using Python", issuer: "Simplilearn" },
+  {
+    name: "Global MOOC on the Ethics of AI",
+    issuer: "UNESCO · LG AI Research · Coursera",
+    date: "Completed Aug 10, 2026",
+    certificateUrl: certificateAsset.url,
+    verifyUrl: "https://coursera.org/verify/AMYW299JB2IR",
+  },
 ];
 
 export const Route = createFileRoute("/")({
