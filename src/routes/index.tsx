@@ -683,7 +683,7 @@ function Portfolio() {
                 {[
                   { k: "6 months", v: "Internship" },
                   { k: "3", v: "Major Projects" },
-                  { k: "5", v: "Certifications" },
+                  { k: "6", v: "Certifications" },
                 ].map((s, i) => (
                   <GlowCard
                     key={s.v}
