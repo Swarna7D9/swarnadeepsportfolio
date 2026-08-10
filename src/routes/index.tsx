@@ -888,8 +888,30 @@ function Portfolio() {
                     <BadgeIcon />
                   </div>
                   <div className="relative min-w-0">
-                    <h3 className="text-sm font-semibold text-white">{c.name}</h3>
+                    {c.certificateUrl ? (
+                      <a
+                        href={c.certificateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-semibold text-white transition-colors hover:text-fuchsia-200"
+                      >
+                        {c.name}
+                      </a>
+                    ) : (
+                      <h3 className="text-sm font-semibold text-white">{c.name}</h3>
+                    )}
                     <p className="mt-0.5 text-xs text-slate-400">{c.issuer}</p>
+                    {c.date && <p className="mt-1 text-[11px] text-slate-500">{c.date}</p>}
+                    {c.verifyUrl && (
+                      <a
+                        href={c.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-cyan-300 transition-colors hover:text-white"
+                      >
+                        Verify credential <span aria-hidden>↗</span>
+                      </a>
+                    )}
                   </div>
                 </GlowCard>
               </Reveal>
