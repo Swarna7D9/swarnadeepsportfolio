@@ -103,7 +103,15 @@ const EDUCATION = [
   },
 ];
 
-const CERTIFICATIONS = [
+type Certification = {
+  name: string;
+  issuer: string;
+  date?: string;
+  certificateUrl?: string;
+  verifyUrl?: string;
+};
+
+const CERTIFICATIONS: Certification[] = [
   { name: "Agents and Workflows", issuer: "OpenAI" },
   { name: "Artificial Intelligence Fundamentals", issuer: "IBM" },
   { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services" },
