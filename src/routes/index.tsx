@@ -56,6 +56,16 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    title: "Recep AI — Full-Stack AI Recipe Platform",
+    category: "AI / ML",
+    status: "In Progress",
+    date: "Jul 2026 – Present",
+    description:
+      "Full-stack AI recipe platform built with Next.js Server Actions, Clerk authentication and tiered free/pro subscription billing. Google Gemini powers recipe generation from scanned pantry photos, with Arcjet rate limiting, a Prisma + Neon Postgres data layer, MealDB integration and PDF export for saved recipes.",
+    stack: ["Next.js", "Gemini", "Clerk", "Prisma", "Neon Postgres", "Arcjet"],
+  },
+  {
+
     title: "Virtual Zoo — Biorealm",
     category: "Web App",
     status: "Completed",
