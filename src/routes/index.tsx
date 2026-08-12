@@ -9,7 +9,7 @@ import awsAsset from "@/assets/AWS.pdf.asset.json";
 import infosysAsset from "@/assets/Infosys_Springbiard_certificate.pdf.asset.json";
 import aimlAsset from "@/assets/AIML_certificate.pdf.asset.json";
 
-const RESUME_URL = resumeAsset.url;
+const RESUME_URL = "/Updated Resume.pdf";
 
 const PROFILE_URL = profileAsset.url;
 const EMAIL = "swarna7d9@gmail.com";
