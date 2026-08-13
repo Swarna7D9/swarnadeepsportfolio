@@ -8,6 +8,7 @@ import ibmAsset from "@/assets/AI_Fundamentals_IBM.pdf.asset.json";
 import awsAsset from "@/assets/AWS.pdf.asset.json";
 import infosysAsset from "@/assets/Infosys_Springbiard_certificate.pdf.asset.json";
 import aimlAsset from "@/assets/AIML_certificate.pdf.asset.json";
+import qualcommAsset from "@/assets/Qualcomm.pdf.asset.json";
 
 const RESUME_URL = "/Updated Resume.pdf";
 
@@ -127,6 +128,13 @@ type Certification = {
 };
 
 const CERTIFICATIONS: Certification[] = [
+  {
+    name: "AI Upskilling: Hands-On Development from Model to App",
+    issuer: "Qualcomm Technologies, Inc.",
+    date: "Issued Aug 11, 2026",
+    certificateUrl: qualcommAsset.url,
+    verifyUrl: "https://www.credly.com/go/Lwxtna44",
+  },
   {
     name: "Agents and Workflows",
     issuer: "OpenAI Academy",
@@ -693,7 +701,7 @@ function Portfolio() {
                 {[
                   { k: "6 months", v: "Internship" },
                   { k: "4", v: "Major Projects" },
-                  { k: "6", v: "Certifications" },
+                  { k: "7", v: "Certifications" },
                 ].map((s, i) => (
                   <GlowCard
                     key={s.v}
