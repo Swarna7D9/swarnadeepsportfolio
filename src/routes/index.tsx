@@ -722,7 +722,7 @@ function Portfolio() {
 
               <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
                 {[
-                  { k: "6 months", v: "Internship" },
+                  { k: "7 months", v: "Experience" },
                   { k: "4", v: "Major Projects" },
                   { k: "7", v: "Certifications" },
                 ].map((s, i) => (
