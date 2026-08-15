@@ -39,11 +39,8 @@ const EXPERIENCE = [
     org: "ZeTheta Algorithms Pvt. Ltd.",
     place: "Remote · Project-based",
     period: "Aug 2026",
-    points: [
-      "Designed distributed fintech systems including a high-throughput transaction engine (targeting 12,000+ TPS) and an automated multi-bank reconciliation engine.",
-      "Worked across API gateway design, database sharding, Kafka-based event processing, and multi-format bank data matching (MT940, ISO 20022, UPI, NEFT, RTGS).",
-      "Architected a real-time fraud detection microservices flow and an Open Banking API Gateway with developer portal, applying OAuth 2.0, FAPI standards, and consent management.",
-    ],
+    description:
+      "Designed distributed fintech systems including a high-throughput transaction engine, automated reconciliation, and real-time fraud detection microservices.",
     stack: ["System Design", "Kafka", "API Gateway", "OAuth 2.0", "Microservices"],
   },
   {
@@ -51,11 +48,8 @@ const EXPERIENCE = [
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
     period: "Jan 2026 – Jun 2026",
-    points: [
-      "Completed a 6-month Campus to Corporate full-stack Java internship with end-to-end training and hands-on project delivery.",
-      "Built database-driven applications with full CRUD operations using Java, JDBC and MySQL, with HTML, CSS and JavaScript front-ends.",
-      "Applied OOP principles and structured exception handling to improve code reliability and maintainability.",
-    ],
+    description:
+      "Built database-driven CRUD applications with Java, JDBC, MySQL, and responsive frontends while applying OOP and structured exception handling.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
   },
 ];
