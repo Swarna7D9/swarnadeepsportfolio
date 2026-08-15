@@ -39,11 +39,8 @@ const EXPERIENCE = [
     org: "ZeTheta Algorithms Pvt. Ltd.",
     place: "Remote · Project-based",
     period: "Aug 2026",
-    points: [
-      "Designed distributed fintech systems including a high-throughput transaction engine (targeting 12,000+ TPS) and an automated multi-bank reconciliation engine.",
-      "Worked across API gateway design, database sharding, Kafka-based event processing, and multi-format bank data matching (MT940, ISO 20022, UPI, NEFT, RTGS).",
-      "Architected a real-time fraud detection microservices flow and an Open Banking API Gateway with developer portal, applying OAuth 2.0, FAPI standards, and consent management.",
-    ],
+    description:
+      "Designed distributed fintech systems including a high-throughput transaction engine, automated reconciliation, and real-time fraud detection microservices.",
     stack: ["System Design", "Kafka", "API Gateway", "OAuth 2.0", "Microservices"],
   },
   {
@@ -51,11 +48,8 @@ const EXPERIENCE = [
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
     period: "Jan 2026 – Jun 2026",
-    points: [
-      "Completed a 6-month Campus to Corporate full-stack Java internship with end-to-end training and hands-on project delivery.",
-      "Built database-driven applications with full CRUD operations using Java, JDBC and MySQL, with HTML, CSS and JavaScript front-ends.",
-      "Applied OOP principles and structured exception handling to improve code reliability and maintainability.",
-    ],
+    description:
+      "Built database-driven CRUD applications with Java, JDBC, MySQL, and responsive frontends while applying OOP and structured exception handling.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
   },
 ];
@@ -873,17 +867,9 @@ function Portfolio() {
                   <p className="text-gradient-anim relative bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-sm font-semibold text-transparent">
                     {x.org}
                   </p>
-                  <ul className="relative mt-4 space-y-2.5">
-                    {x.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex gap-2.5 text-sm leading-relaxed text-slate-300"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="relative mt-4 text-sm leading-relaxed text-slate-300">
+                    {x.description}
+                  </p>
                   <div className="relative mt-5 flex flex-wrap gap-1.5">
                     {x.stack.map((s) => (
                       <span
