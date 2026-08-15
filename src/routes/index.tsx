@@ -47,7 +47,7 @@ const EXPERIENCE = [
     role: "Full Stack Java Development Intern",
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
-    period: "Jan 2026 – Jun 2026",
+    period: "Dec 2025 – Jun 2026",
     description:
       "Built database-driven CRUD applications with Java, JDBC, MySQL, and responsive frontends while applying OOP and structured exception handling.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
@@ -687,7 +687,7 @@ function Portfolio() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400">
                 Full Stack Software Engineer with hands-on experience across frontend,
-                backend, RESTful APIs, and databases. 6-month Full Stack Java internship,
+                backend, RESTful APIs, and databases. 7-month Full Stack Java experience,
                 published IEEE-format research, and a strong foundation in DS/A, OOP, and
                 system design.
               </p>
@@ -722,7 +722,7 @@ function Portfolio() {
 
               <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
                 {[
-                  { k: "6 months", v: "Internship" },
+                  { k: "7 months", v: "Experience" },
                   { k: "4", v: "Major Projects" },
                   { k: "7", v: "Certifications" },
                 ].map((s, i) => (
