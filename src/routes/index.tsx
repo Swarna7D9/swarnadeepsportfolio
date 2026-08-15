@@ -803,7 +803,7 @@ function Portfolio() {
               <ul className="grid gap-3">
                 {[
                   { k: "Location", v: LOCATION },
-                  { k: "Experience", v: "6 months · TAP Academy" },
+                  { k: "Experience", v: "TAP Academy · ZeTheta" },
                   { k: "Domain", v: "Full Stack Development" },
                   { k: "Availability", v: "Open for a job" },
                 ].map((r) => (
@@ -853,7 +853,55 @@ function Portfolio() {
           </div>
         </Section>
 
+        {/* EXPERIENCE */}
+        <Section id="experience" eyebrow="Experience" title="Where I've worked">
+          <div className="grid gap-6 md:grid-cols-2">
+            {EXPERIENCE.map((x, i) => (
+              <Reveal key={x.org} delay={i * 120} from={i % 2 ? "right" : "left"}>
+                <GlowCard className="group h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-fuchsia-400/30 hover:shadow-[0_30px_70px_-35px_rgba(168,85,247,0.95)]">
+                  <div className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-fuchsia-400/80 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+                  <div className="relative flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                    <span className="rounded-full bg-white/5 px-2 py-0.5 transition-colors duration-500 group-hover:bg-fuchsia-400/15 group-hover:text-fuchsia-200">
+                      {x.period}
+                    </span>
+                    <span>·</span>
+                    <span>{x.place}</span>
+                  </div>
+                  <h3 className="relative mt-2 text-xl font-bold text-white transition-colors duration-500 group-hover:text-fuchsia-100">
+                    {x.role}
+                  </h3>
+                  <p className="text-gradient-anim relative bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-sm font-semibold text-transparent">
+                    {x.org}
+                  </p>
+                  <ul className="relative mt-4 space-y-2.5">
+                    {x.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex gap-2.5 text-sm leading-relaxed text-slate-300"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="relative mt-5 flex flex-wrap gap-1.5">
+                    {x.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] text-slate-300 transition-all duration-500 hover:-translate-y-0.5 hover:border-fuchsia-400/40 hover:text-white"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </GlowCard>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
         {/* PROJECTS */}
+
         <Section id="projects" eyebrow="Projects" title="Selected work">
           <div className="mb-8 flex flex-wrap gap-2">
             {filters.map((f) => (
