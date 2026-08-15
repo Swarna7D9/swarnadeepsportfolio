@@ -867,17 +867,9 @@ function Portfolio() {
                   <p className="text-gradient-anim relative bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-sm font-semibold text-transparent">
                     {x.org}
                   </p>
-                  <ul className="relative mt-4 space-y-2.5">
-                    {x.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex gap-2.5 text-sm leading-relaxed text-slate-300"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-fuchsia-400 to-cyan-400" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="relative mt-4 text-sm leading-relaxed text-slate-300">
+                    {x.description}
+                  </p>
                   <div className="relative mt-5 flex flex-wrap gap-1.5">
                     {x.stack.map((s) => (
                       <span
