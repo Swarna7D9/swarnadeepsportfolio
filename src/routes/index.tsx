@@ -47,7 +47,7 @@ const EXPERIENCE = [
     role: "Full Stack Java Development Intern",
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
-    period: "Jan 2026 – Jun 2026",
+    period: "Dec 2025 – Jun 2026",
     description:
       "Built database-driven CRUD applications with Java, JDBC, MySQL, and responsive frontends while applying OOP and structured exception handling.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
