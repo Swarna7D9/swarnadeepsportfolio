@@ -687,7 +687,7 @@ function Portfolio() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400">
                 Full Stack Software Engineer with hands-on experience across frontend,
-                backend, RESTful APIs, and databases. 6-month Full Stack Java internship,
+                backend, RESTful APIs, and databases. 7-month Full Stack Java experience,
                 published IEEE-format research, and a strong foundation in DS/A, OOP, and
                 system design.
               </p>
