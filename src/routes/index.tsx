@@ -10,7 +10,7 @@ import infosysAsset from "@/assets/Infosys_Springbiard_certificate.pdf.asset.jso
 import aimlAsset from "@/assets/AIML_certificate.pdf.asset.json";
 import qualcommAsset from "@/assets/Qualcomm.pdf.asset.json";
 
-const RESUME_URL = "/Updated Resume.pdf";
+const RESUME_URL = resumeAsset.url;
 
 const PROFILE_URL = profileAsset.url;
 const EMAIL = "swarna7d9@gmail.com";
@@ -34,6 +34,15 @@ const NAV = [
 ];
 
 const EXPERIENCE = [
+  {
+    role: "Data Annotator (Freelance)",
+    org: "Innodata Inc.",
+    place: "Remote",
+    period: "Aug 2026 – Present",
+    description:
+      "Performing data monitoring, entry, analysis, and annotation to build and refine high-quality AI/ML training datasets.",
+    stack: ["Data Annotation", "Data Analysis", "AI/ML Datasets", "Quality Review"],
+  },
   {
     role: "Software Engineering Intern",
     org: "ZeTheta Algorithms Pvt. Ltd.",
@@ -797,7 +806,7 @@ function Portfolio() {
               <ul className="grid gap-3">
                 {[
                   { k: "Location", v: LOCATION },
-                  { k: "Experience", v: "TAP Academy · ZeTheta" },
+                  { k: "Experience", v: "Innodata · ZeTheta · TAP Academy" },
                   { k: "Domain", v: "Full Stack Development" },
                   { k: "Availability", v: "Open for a job" },
                 ].map((r) => (
