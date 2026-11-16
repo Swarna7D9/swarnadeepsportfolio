@@ -36,9 +36,18 @@ const NAV = [
 const EXPERIENCE = [
   {
     role: "Data Annotator (Freelance)",
+    org: "Outlier · Aether Project",
+    place: "Remote",
+    period: "Nov 2026 – Present",
+    description:
+      "Contributing data annotation work to the Aether project for AI model development.",
+    stack: ["Data Annotation", "AI/ML", "Aether Project"],
+  },
+  {
+    role: "Data Annotator (Freelance)",
     org: "Innodata Inc.",
     place: "Remote",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 – Oct 2026",
     description:
       "Performing data monitoring, entry, analysis, and annotation to build and refine high-quality AI/ML training datasets.",
     stack: ["Data Annotation", "Data Analysis", "AI/ML Datasets", "Quality Review"],
@@ -806,7 +815,7 @@ function Portfolio() {
               <ul className="grid gap-3">
                 {[
                   { k: "Location", v: LOCATION },
-                  { k: "Experience", v: "Innodata · ZeTheta · TAP Academy" },
+                  { k: "Experience", v: "Outlier · Innodata · ZeTheta · TAP Academy" },
                   { k: "Domain", v: "Full Stack Development" },
                   { k: "Availability", v: "Open for a job" },
                 ].map((r) => (
