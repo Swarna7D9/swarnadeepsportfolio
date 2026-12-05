@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
-import profileAsset from "@/assets/profile-portrait.jpg.asset.json";
+import profileAsset from "@/assets/profile.png.asset.json";
 import certificateAsset from "@/assets/AI_Governance_-_UNESCO.pdf.asset.json";
 import openaiAsset from "@/assets/OpenAI.pdf.asset.json";
 import ibmAsset from "@/assets/AI_Fundamentals_IBM.pdf.asset.json";
@@ -773,7 +773,7 @@ function Portfolio() {
                   <img
                     src={PROFILE_URL}
                     alt="Portrait of Swarnadeep Dutta"
-                    className="h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     loading="eager"
                   />
                 </div>
