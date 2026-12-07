@@ -40,7 +40,7 @@ const EXPERIENCE = [
     place: "Remote",
     period: "Nov 2026 – Present",
     description:
-      "Contributing data annotation work to the Aether project for AI model development.",
+      "Working on the Aether project, annotating data for AI/ML model training.",
     stack: ["Data Annotation", "AI/ML", "Aether Project"],
   },
   {
@@ -49,25 +49,25 @@ const EXPERIENCE = [
     place: "Remote",
     period: "Aug 2026 – Oct 2026",
     description:
-      "Performing data monitoring, entry, analysis, and annotation to build and refine high-quality AI/ML training datasets.",
+      "Performed data monitoring, entry, analysis, and annotation for AI/ML training datasets.",
     stack: ["Data Annotation", "Data Analysis", "AI/ML Datasets", "Quality Review"],
   },
   {
     role: "Software Engineering Intern",
-    org: "ZeTheta Algorithms Pvt. Ltd.",
+    org: "ZeTheta",
     place: "Remote · Project-based",
     period: "Aug 2026",
     description:
-      "Designed distributed fintech systems including a high-throughput transaction engine, automated reconciliation, and real-time fraud detection microservices.",
-    stack: ["System Design", "Kafka", "API Gateway", "OAuth 2.0", "Microservices"],
+      "Designed distributed fintech systems for transaction processing, reconciliation, fraud detection, and secure Open Banking APIs using Kafka and OAuth 2.0/FAPI.",
+    stack: ["System Design", "Database Sharding", "Kafka", "API Gateway", "OAuth 2.0/FAPI"],
   },
   {
     role: "Full Stack Java Development Intern",
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
-    period: "Dec 2025 – Jun 2026",
+    period: "Jan 2026 – Jun 2026",
     description:
-      "Built database-driven CRUD applications with Java, JDBC, MySQL, and responsive frontends while applying OOP and structured exception handling.",
+      "Completed a six-month full-stack Java internship, building database-driven CRUD applications with Java, JDBC, MySQL, and web technologies.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
   },
 ];
@@ -78,11 +78,14 @@ const SECTION_IDS = NAV.map((n) => n.href.slice(1));
 const TYPING_ROLES = ["Developer", "Designer", "Coder"];
 
 const SKILLS: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["HTML", "CSS", "React JS"] },
-  { group: "Backend", items: ["Python", "Java", "Node.js"] },
+  { group: "Languages", items: ["Java", "Python", "C++"] },
+  {
+    group: "Web / Full Stack",
+    items: ["React JS", "Node JS", "HTML/CSS", "RESTful APIs", "Java Full Stack"],
+  },
   { group: "Databases", items: ["MySQL", "MongoDB", "JDBC"] },
-  { group: "Tools", items: ["Git", "GitHub"] },
-  { group: "AI Tools", items: ["ChatGPT", "OpenAI", "Generative AI"] },
+  { group: "AI / ML", items: ["AI/ML Fundamentals", "Generative AI"] },
+  { group: "Tools & Version Control", items: ["Git", "GitHub"] },
 ];
 
 type Project = {
@@ -704,10 +707,10 @@ function Portfolio() {
               </p>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400">
-                Full Stack Software Engineer with hands-on experience across frontend,
-                backend, RESTful APIs, and databases. 7-month Full Stack Java experience,
-                published IEEE-format research, and a strong foundation in DS/A, OOP, and
-                system design.
+                Full Stack Software Engineer with one year of combined experience across
+                software development and AI data annotation. Experienced with RESTful APIs,
+                databases, and full-stack applications, with an IEEE-format research paper
+                and a strong foundation in DS/A, OOP, and system design.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -740,7 +743,7 @@ function Portfolio() {
 
               <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
                 {[
-                  { k: "7 months", v: "Experience" },
+                  { k: "1 year", v: "Experience" },
                   { k: "4", v: "Major Projects" },
                   { k: "7", v: "Certifications" },
                 ].map((s, i) => (
@@ -788,9 +791,9 @@ function Portfolio() {
             <Reveal className="md:col-span-2" from="left">
               <GlowCard className="h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 leading-relaxed text-slate-300 backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-fuchsia-400/25">
                 <p>
-                  Computer Science Engineer with a strong foundation in software
-                  development, full-stack engineering, artificial intelligence, and
-                  data-driven problem solving. Proficient in Java, Python, C++,
+                  Computer Science Engineer with one year of combined hands-on experience
+                  and a strong foundation in software development, full-stack engineering,
+                  artificial intelligence, and data-driven problem solving. Proficient in Java, Python, C++,
                   JavaScript, Node.js, MongoDB, HTML, CSS, and Database Management
                   Systems. Hands-on experience in frontend development, backend
                   engineering, RESTful API development, database integration, and software
