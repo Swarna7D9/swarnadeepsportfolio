@@ -14,6 +14,7 @@ const RESUME_URL = resumeAsset.url;
 
 const PROFILE_URL = profileAsset.url;
 const EMAIL = "swarna7d9@gmail.com";
+const PHONE = "+91 78658 45293";
 const LOCATION = "Bengaluru, Karnataka, India";
 
 const SOCIALS = {
@@ -36,21 +37,21 @@ const NAV = [
 const EXPERIENCE = [
   {
     role: "Data Annotator (Freelance)",
-    org: "Outlier · Aether Project",
+    org: "Outlier · Aether & Motorboat Onion Projects",
     place: "Remote",
     period: "Nov 2026 – Present",
     description:
-      "Working on the Aether project, annotating data for AI/ML model training.",
-    stack: ["Data Annotation", "AI/ML", "Aether Project"],
+      "Performing data annotation for AI/ML model training on the Aether and Motorboat Onion projects.",
+    stack: ["Data Annotation", "AI/ML", "Aether", "Motorboat Onion"],
   },
   {
     role: "Data Annotator (Freelance)",
     org: "Innodata Inc.",
     place: "Remote",
-    period: "Aug 2026 – Oct 2026",
+    period: "Aug 2026 – Present",
     description:
-      "Performed data monitoring, entry, analysis, and annotation for AI/ML training datasets.",
-    stack: ["Data Annotation", "Data Analysis", "AI/ML Datasets", "Quality Review"],
+      "Supporting Product Data Operations as a Content Evaluator, AI Trainer Specialist, and LLM Benchmarker, alongside data monitoring, entry, analysis, and AI/ML annotation.",
+    stack: ["Product Data Operations", "Content Evaluation", "AI Training", "LLM Benchmarking"],
   },
   {
     role: "Software Engineering Intern",
@@ -62,12 +63,12 @@ const EXPERIENCE = [
     stack: ["System Design", "Database Sharding", "Kafka", "API Gateway", "OAuth 2.0/FAPI"],
   },
   {
-    role: "Full Stack Java Development Intern",
+    role: "Full Stack Java Development Internship",
     org: "TAP Academy",
     place: "BTM Layout, Bengaluru",
     period: "Jan 2026 – Jun 2026",
     description:
-      "Completed a six-month full-stack Java internship, building database-driven CRUD applications with Java, JDBC, MySQL, and web technologies.",
+      "Completed a six-month full-stack Java internship building CRUD applications with Java, JDBC, MySQL, and web technologies, applying OOP and exception handling for reliable software.",
     stack: ["Java", "JDBC", "MySQL", "HTML/CSS", "JavaScript"],
   },
 ];
@@ -111,12 +112,12 @@ const PROJECTS: Project[] = [
   },
   {
 
-    title: "Virtual Zoo — Biorealm",
+    title: "Virtual Zoo — Capstone Project",
     category: "Web App",
     status: "Completed",
     date: "Apr 2025 – Dec 2025",
     description:
-      "Full-stack immersive virtual zoo delivering 360° panoramic wildlife experiences with hierarchical JSON schemas, RESTful APIs, and event-driven interactive quiz modules. Backed by an IEEE-format peer-reviewed research paper.",
+      "Built an immersive virtual zoo with 360° wildlife experiences, RESTful APIs, and interactive quiz modules; authored an IEEE-format peer-reviewed paper on its design, technology, and educational impact.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Pannellum"],
   },
   {
@@ -125,8 +126,8 @@ const PROJECTS: Project[] = [
     status: "Completed",
     date: "Apr 2023 – Aug 2023",
     description:
-      "Autonomous flight modules on Pixhawk with ArduPilot using discrete-time PID controllers to minimize cross-track error. Telemetry and real-time flight monitoring with a modular FSM-based mission pipeline.",
-    stack: ["Python", "NumPy", "SciPy", "MAVLink", "pymavlink"],
+      "Developed autonomous Pixhawk flight modules with ArduPilot and discrete-time PID control. Used NumPy, SciPy, Matplotlib, and MAVLink tools for telemetry, controller tuning, and an FSM-based mission pipeline.",
+    stack: ["Python", "ArduPilot", "NumPy", "SciPy", "Matplotlib", "MAVLink", "pymavlink"],
   },
   {
     title: "Smart Traffic Management System",
@@ -227,20 +228,20 @@ const CERTIFICATIONS: Certification[] = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Swarnadeep Dutta — Full Stack Developer" },
+      { title: "Swarnadeep Dutta | Full Stack Software Engineer" },
       {
         name: "description",
         content:
-          "Portfolio of Swarnadeep Dutta — Full Stack Developer building web apps, autonomous systems, and AI-driven experiences.",
+          "Swarnadeep Dutta's portfolio of full-stack software, AI data annotation experience, engineering projects, and research.",
       },
       {
         property: "og:title",
-        content: "Swarnadeep Dutta — Full Stack Developer",
+        content: "Swarnadeep Dutta | Full Stack Software Engineer",
       },
       {
         property: "og:description",
         content:
-          "Full Stack Developer portfolio: projects, skills, and experience across React, Java, Python, and MongoDB.",
+          "Explore Swarnadeep Dutta's full-stack projects, one year of combined experience, technical skills, and IEEE-format research.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -708,9 +709,10 @@ function Portfolio() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400">
                 Full Stack Software Engineer with one year of combined experience across
-                software development and AI data annotation. Experienced with RESTful APIs,
-                databases, and full-stack applications, with an IEEE-format research paper
-                and a strong foundation in DS/A, OOP, and system design.
+                software development and AI data annotation, including a six-month Full
+                Stack Java internship. Experienced with RESTful APIs, databases, and
+                full-stack applications, with an IEEE-format research paper and a strong
+                foundation in DS/A, OOP, and system design.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -797,7 +799,9 @@ function Portfolio() {
                   JavaScript, Node.js, MongoDB, HTML, CSS, and Database Management
                   Systems. Hands-on experience in frontend development, backend
                   engineering, RESTful API development, database integration, and software
-                  design through academic training and project-based implementation.
+                  design through academic training and project-based implementation. This
+                  includes a six-month Full Stack Java internship building CRUD
+                  applications and freelance data annotation for AI/ML model training.
                 </p>
                 <p className="mt-4">
                   Exposure to Generative AI, Large Language Models (LLMs), prompt
@@ -1112,6 +1116,12 @@ function Portfolio() {
                   value={EMAIL}
                   href={`mailto:${EMAIL}`}
                 />
+                <ContactRow
+                  icon={<PhoneIcon />}
+                  label="Phone"
+                  value={PHONE}
+                  href={`tel:${PHONE.replace(/\s/g, "")}`}
+                />
                 <ContactRow icon={<PinIcon />} label="Location" value={LOCATION} />
                 <ContactRow
                   icon={<LinkedinIcon />}
@@ -1313,6 +1323,7 @@ function ContactRow({
   value: string;
   href?: string;
 }) {
+  const isExternal = href?.startsWith("http") ?? false;
   const inner = (
     <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-fuchsia-400/40">
       <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-cyan-400 text-white shadow-[0_0_25px_rgba(168,85,247,0.45)]">
@@ -1325,7 +1336,12 @@ function ContactRow({
     </div>
   );
   return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className="block">
+    <a
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noreferrer" : undefined}
+      className="block"
+    >
       {inner}
     </a>
   ) : (
@@ -1404,6 +1420,13 @@ function MailIcon() {
     <svg {...iconProps}>
       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
       <polyline points="22,6 12,13 2,6" />
+    </svg>
+  );
+}
+function PhoneIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.78 2.03z" />
     </svg>
   );
 }
